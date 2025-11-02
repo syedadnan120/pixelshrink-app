@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelShrink | Professional Image Optimization</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ALL YOUR EXISTING CSS STYLES REMAIN EXACTLY THE SAME */
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5A52E0;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --light: #F8F9FF;
+            --dark: #2D2B55;
+            --success: #4CC9F0;
+            --gray: #8A8AA3;
+            --light-gray: #E6E6F0;
+            --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7ff 0%, #f0f2ff 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            background-color: #6C63FF;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 1rem 2rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* PROFILE DROPDOWN STYLES ADDED */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-trigger {
+            cursor: pointer;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .user-info i {
+            font-size: 1.2rem;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 10px;
+        }
+
+        .profile-dropdown.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            background: none;
+            width: 100%;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-item:hover {
+            background: #f8f9fa;
+            color: #6C63FF;
+        }
+
+        .dropdown-item i {
+            width: 16px;
+            text-align: center;
+            color: #6C63FF;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #e9ecef;
+            margin: 4px 0;
+        }
+
+        .logout-item {
+            color: #dc3545;
+        }
+
+        .logout-item i {
+            color: #dc3545;
+        }
+
+        .logout-item:hover {
+            background: #fff5f5;
+            color: #dc3545;
+        }
+
+        /* New styles for guest users */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .login-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .register-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .register-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .logo h1 {
+                font-size: 2rem;
+            }
+
+            .user-menu {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .user-info,
+            .login-btn,
+            .register-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .dropdown-menu {
+                right: 50%;
+                transform: translateX(50%) translateY(-10px);
+            }
+
+            .profile-dropdown.active .dropdown-menu {
+                transform: translateX(50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* REST OF YOUR EXISTING CSS REMAINS EXACTLY THE SAME */
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--light-gray);
+            border-radius: 18px;
+            padding: 4rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            background: #fafbff;
+            position: relative;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.03);
+            transform: scale(1.01);
+        }
+
+        .upload-icon {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 5px 15px rgba(108, 99, 255, 0.2));
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--gradient);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 1rem;
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #FF8E9E 100%);
+            box-shadow: 0 6px 20px rgba(255, 101, 132, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 10px 25px rgba(255, 101, 132, 0.4);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent) 0%, #5B86E5 100%);
+            box-shadow: 0 6px 20px rgba(54, 209, 220, 0.3);
+        }
+
+        .btn-accent:hover {
+            box-shadow: 0 10px 25px rgba(54, 209, 220, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .uploaded-files {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .file-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .file-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .file-size {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .compression-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .format-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .compression-input,
+        .format-select {
+            width: 120px;
+            padding: 8px 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .compression-input:focus,
+        .format-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .compression-label,
+        .format-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light);
+            color: var(--primary);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .download-section {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 3rem;
+        }
+
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .mode-btn {
+            padding: 12px 30px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+        }
+
+        .mode-btn:hover:not(.active) {
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        .mode-section {
+            display: none;
+        }
+
+        .mode-section.active {
+            display: block;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-gray);
+        }
+
+        .success-message {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 1.2rem 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s;
+            border-left: 4px solid var(--success);
+        }
+
+        .success-message.show {
+            transform: translateX(0);
+        }
+
+        .success-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* NEW AUTH STYLES */
+        .user-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .download-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .file-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .file-icon {
+                margin-right: 0;
+            }
+
+            .file-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .compression-control,
+            .format-control {
+                justify-content: center;
+            }
+
+            .mode-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .user-menu {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+    <div class="container">
+        <div class="header-content">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='templates/logo.png') }}" alt="PixelShrink Logo" class="logo-img" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzAiIGhlaWdodD0iNzAiIHZpZXdCb3g9IjAgMCA3MCA3MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjcwIiBoZWlnaHQ9IjcwIiByeD0iMTUiIGZpbGw9IiM2QzYzRkYiLz4KPHBhdGggZD0iTTE3IDM1TDM1IDE3TDUzIDM1TDM1IDUzTDE3IDM1WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTM1IDI3TDI3IDM1TDM1IDQzTDQzIDM1TDM1IDI3WiIgZmlsbD0iIzZDNjNGRiIvPgo8L3N2Zz4K'">
+                    <h1 style="color: white;">PixelShrink</h1>
+                </div>
+            </div>
+
+            <!-- User Menu Section -->
+            <div class="user-section">
+                <div class="user-menu">
+                    {% if user_name %}
+                        <!-- Authenticated User with Dropdown -->
+                        <div class="profile-dropdown">
+                            <div class="profile-trigger" id="profileTrigger">
+                                <div class="user-info">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span class="user-name">{{ user_name }}</span>
+                                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                </div>
+                            </div>
+                            <div class="dropdown-menu" id="dropdownMenu">
+                                <div class="dropdown-item">
+                                    <i class="fas fa-user"></i>
+                                    <span>My Profile</span>
+                                </div>
+                                <div class="dropdown-item">
+                                    <i class="fas fa-cog"></i>
+                                    <span>Settings</span>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="{{ url_for('logout') }}" class="dropdown-item logout-item">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Logout</span>
+                                </a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- Guest User -->
+                        <div class="auth-buttons">
+                            <a href="{{ url_for('login') }}" class="login-btn">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                            <a href="{{ url_for('register') }}" class="register-btn">
+                                <i class="fas fa-user-plus"></i> Register
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <!-- ALL YOUR EXISTING HTML CONTENT REMAINS EXACTLY THE SAME -->
+    <div class="container banner-img">
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-cloud-upload-alt"></i> Upload Your Images</h2>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <h3>Drag & Drop Your Images Here</h3>
+                <p>Supports JPG, PNG, WebP, AVIF (Max 15MB per image)</p>
+                <button class="btn btn-secondary mt-3" id="browseBtn">
+                    <i class="fas fa-folder-open"></i> Browse Files
+                </button>
+                <input type="file" class="file-input" id="fileInput" multiple accept="image/*">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-file-image"></i> Uploaded Images</h2>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="compress">Compress Images</button>
+                <button class="mode-btn" data-mode="convert">Convert Format</button>
+            </div>
+
+            <div class="mode-section active" id="compress-section">
+                <div class="uploaded-files" id="uploadedFiles">
+                    <div class="empty-state" id="emptyState">
+                        <i class="far fa-folder-open"></i>
+                        <h3>No Images Uploaded Yet</h3>
+                        <p>Upload some images to start compressing.</p>
+                    </div>
+                </div>
+
+                <div class="download-section" id="downloadSection">
+                    <button class="btn btn-accent" id="compressAllBtn">
+                        <i class="fas fa-compress-arrows-alt"></i> Compress All Images
+                    </button>
+                    <button class="btn btn-secondary" id="downloadZipBtn">
+                        <i class="fas fa-file-archive"></i> Download as ZIP
+                    </button>
+                </div>
+            </div>
+
+            <div class="mode-section" id="convert-section">
+                <div class="uploaded-files" id="convertFiles">
+                    <div class="empty-state" id="convertEmptyState">
+                        <i class="far fa-folder-open"></i>
+                        <h3>No Images Uploaded Yet</h3>
+                        <p>Upload some images to start converting.</p>
+                    </div>
+                </div>
+
+                <div class="download-section" id="convertDownloadSection">
+                    <button class="btn btn-accent" id="convertAllBtn">
+                        <i class="fas fa-sync-alt"></i> Convert All Images
+                    </button>
+                    <button class="btn btn-secondary" id="downloadConvertZipBtn">
+                        <i class="fas fa-file-archive"></i> Download as ZIP
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="totalImages">0</div>
+                <div class="stat-label">Total Images</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="totalSize">0 MB</div>
+                <div class="stat-label">Original Size</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="savedSize">0 MB</div>
+                <div class="stat-label">Space Saved</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="compressionRate">0%</div>
+                <div class="stat-label">Avg. Compression</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div>
+            <h4>Success!</h4>
+            <p>Your image has been uploaded successfully.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>PixelShrink &copy; 2023 | Professional Image Optimization Tool</p>
+        </div>
+    </footer>
+
+    <!-- ALL YOUR EXISTING JAVASCRIPT REMAINS EXACTLY THE SAME + PROFILE DROPDOWN JS ADDED -->
+    <script>
+        // PROFILE DROPDOWN FUNCTIONALITY ADDED
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileTrigger = document.getElementById('profileTrigger');
+            const dropdownMenu = document.getElementById('dropdownMenu');
+            const profileDropdown = document.querySelector('.profile-dropdown');
+
+            if (profileTrigger) {
+                // Toggle dropdown
+                profileTrigger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    profileDropdown.classList.toggle('active');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!profileDropdown.contains(e.target)) {
+                        profileDropdown.classList.remove('active');
+                    }
+                });
+
+                // Close dropdown when clicking on dropdown items
+                dropdownMenu.addEventListener('click', function(e) {
+                    if (e.target.closest('.dropdown-item')) {
+                        profileDropdown.classList.remove('active');
+                    }
+                });
+
+                // Close dropdown on escape key
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        profileDropdown.classList.remove('active');
+                    }
+                });
+            }
+
+            // YOUR EXISTING JAVASCRIPT CODE REMAINS EXACTLY THE SAME
+            const fileInput = document.getElementById('fileInput');
+            const uploadArea = document.getElementById('uploadArea');
+            const browseBtn = document.getElementById('browseBtn');
+            const uploadedFiles = document.getElementById('uploadedFiles');
+            const convertFiles = document.getElementById('convertFiles');
+            const emptyState = document.getElementById('emptyState');
+            const convertEmptyState = document.getElementById('convertEmptyState');
+            const downloadSection = document.getElementById('downloadSection');
+            const convertDownloadSection = document.getElementById('convertDownloadSection');
+            const compressAllBtn = document.getElementById('compressAllBtn');
+            const convertAllBtn = document.getElementById('convertAllBtn');
+            const downloadZipBtn = document.getElementById('downloadZipBtn');
+            const downloadConvertZipBtn = document.getElementById('downloadConvertZipBtn');
+            const successMessage = document.getElementById('successMessage');
+            const modeButtons = document.querySelectorAll('.mode-btn');
+            const modeSections = document.querySelectorAll('.mode-section');
+
+            // Stats elements
+            const totalImages = document.getElementById('totalImages');
+            const totalSize = document.getElementById('totalSize');
+            const savedSize = document.getElementById('savedSize');
+            const compressionRate = document.getElementById('compressionRate');
+
+            let uploadedImages = [];
+            let currentMode = 'compress';
+
+            // Event listeners
+            browseBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileSelect);
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('drop', handleFileDrop);
+            compressAllBtn.addEventListener('click', compressAllImages);
+            convertAllBtn.addEventListener('click', convertAllImages);
+            downloadZipBtn.addEventListener('click', downloadAsZip);
+            downloadConvertZipBtn.addEventListener('click', downloadConvertAsZip);
+
+            // Mode selector
+            modeButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const mode = this.getAttribute('data-mode');
+                    setMode(mode);
+                });
+            });
+
+            function setMode(mode) {
+                currentMode = mode;
+
+                // Update active button
+                modeButtons.forEach(btn => {
+                    if (btn.getAttribute('data-mode') === mode) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                // Update active section
+                modeSections.forEach(section => {
+                    if (section.id === `${mode}-section`) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+            }
+
+            // Initialize with download section hidden
+            downloadSection.classList.add('hidden');
+            convertDownloadSection.classList.add('hidden');
+
+            function handleDragOver(e) {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            }
+
+            function handleFileDrop(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                processFiles(files);
+            }
+
+            function handleFileSelect(e) {
+                const files = e.target.files;
+                processFiles(files);
+            }
+
+            function processFiles(files) {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+
+                    // Check if file is an image
+                    if (!file.type.match('image.*')) {
+                        alert('Please upload only image files.');
+                        continue;
+                    }
+
+                    // Check file size (15MB limit)
+                    if (file.size > 15 * 1024 * 1024) {
+                        alert(`File "${file.name}" is too large. Maximum size is 15MB.`);
+                        continue;
+                    }
+
+                    // Add to uploaded images
+                    const imageId = 'img_' + Date.now() + '_' + i;
+                    const fileExtension = file.name.split('.').pop().toLowerCase();
+
+                    uploadedImages.push({
+                        id: imageId,
+                        file: file,
+                        name: file.name,
+                        size: file.size,
+                        compressedSize: file.size, // Initially same as original
+                        convertedSize: file.size, // Initially same as original
+                        url: URL.createObjectURL(file),
+                        compressed: false,
+                        converted: false,
+                        compressionRatio: 70, // Default compression ratio
+                        targetFormat: getDefaultTargetFormat(fileExtension),
+                        compressedBlob: null, // Will store the compressed image blob
+                        convertedBlob: null // Will store the converted image blob
+                    });
+
+                    // Create file items for both modes
+                    createCompressFileItem(uploadedImages[uploadedImages.length - 1]);
+                    createConvertFileItem(uploadedImages[uploadedImages.length - 1]);
+
+                    // Show success message
+                    showSuccessMessage();
+                }
+
+                // Update UI
+                updateUI();
+            }
+
+            function getDefaultTargetFormat(originalFormat) {
+                const formatMap = {
+                    'jpg': 'png',
+                    'jpeg': 'png',
+                    'png': 'jpg',
+                    'webp': 'png',
+                    'avif': 'png'
+                };
+                return formatMap[originalFormat] || 'jpg';
+            }
+
+            function createCompressFileItem(imageData) {
+                // Remove empty state if it's the first image
+                if (emptyState.parentNode) {
+                    emptyState.remove();
+                }
+
+                // Create file item element
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.id = 'compress_item_' + imageData.id;
+
+                // Format file size
+                const formatFileSize = (bytes) => {
+                    if (bytes < 1024) return bytes + ' B';
+                    else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+                    else return (bytes / 1048576).toFixed(1) + ' MB';
+                };
+
+                fileItem.innerHTML = `
+                    <div class="file-icon">
+                        <i class="fas fa-file-image"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">${imageData.name}</div>
+                        <div class="file-size">Original: ${formatFileSize(imageData.size)} | Compressed: <span id="compressed-size-${imageData.id}">${formatFileSize(imageData.compressedSize)}</span></div>
+                        <div class="compression-control">
+                            <span class="compression-label">Compress to:</span>
+                            <input type="number" class="compression-input" id="compression-ratio-${imageData.id}" min="1" max="100" value="${imageData.compressionRatio}">
+                            <span class="compression-label">% of original</span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="action-btn" id="compress-btn-${imageData.id}" title="Compress">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </button>
+                        <button class="action-btn" id="download-btn-${imageData.id}" title="Download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                `;
+
+                uploadedFiles.appendChild(fileItem);
+
+                // Add event listeners for this item
+                const compressBtn = document.getElementById(`compress-btn-${imageData.id}`);
+                const downloadBtn = document.getElementById(`download-btn-${imageData.id}`);
+                const compressionInput = document.getElementById(`compression-ratio-${imageData.id}`);
+
+                compressionInput.addEventListener('change', function () {
+                    let value = parseInt(this.value);
+                    if (value < 1) value = 1;
+                    if (value > 100) value = 100;
+                    this.value = value;
+                    imageData.compressionRatio = value;
+                });
+
+                compressBtn.addEventListener('click', function () {
+                    compressImage(imageData);
+                });
+
+                downloadBtn.addEventListener('click', function () {
+                    downloadCompressedImage(imageData);
+                });
+            }
+
+            function createConvertFileItem(imageData) {
+                // Remove empty state if it's the first image
+                if (convertEmptyState.parentNode) {
+                    convertEmptyState.remove();
+                }
+
+                // Create file item element
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.id = 'convert_item_' + imageData.id;
+
+                // Format file size
+                const formatFileSize = (bytes) => {
+                    if (bytes < 1024) return bytes + ' B';
+                    else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+                    else return (bytes / 1048576).toFixed(1) + ' MB';
+                };
+
+                fileItem.innerHTML = `
+                    <div class="file-icon">
+                        <i class="fas fa-file-image"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">${imageData.name}</div>
+                        <div class="file-size">Original: ${formatFileSize(imageData.size)} | Converted: <span id="converted-size-${imageData.id}">${formatFileSize(imageData.convertedSize)}</span></div>
+                        <div class="format-control">
+                            <span class="format-label">Convert to:</span>
+                            <select class="format-select" id="target-format-${imageData.id}">
+                                <option value="jpg" ${imageData.targetFormat === 'jpg' ? 'selected' : ''}>JPG</option>
+                                <option value="png" ${imageData.targetFormat === 'png' ? 'selected' : ''}>PNG</option>
+                                <option value="webp" ${imageData.targetFormat === 'webp' ? 'selected' : ''}>WebP</option>
+                                <option value="avif" ${imageData.targetFormat === 'avif' ? 'selected' : ''}>AVIF</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="action-btn" id="convert-btn-${imageData.id}" title="Convert">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button class="action-btn" id="download-convert-btn-${imageData.id}" title="Download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                `;
+
+                convertFiles.appendChild(fileItem);
+
+                // Add event listeners for this item
+                const convertBtn = document.getElementById(`convert-btn-${imageData.id}`);
+                const downloadBtn = document.getElementById(`download-convert-btn-${imageData.id}`);
+                const formatSelect = document.getElementById(`target-format-${imageData.id}`);
+
+                formatSelect.addEventListener('change', function () {
+                    imageData.targetFormat = this.value;
+                });
+
+                convertBtn.addEventListener('click', function () {
+                    convertImage(imageData);
+                });
+
+                downloadBtn.addEventListener('click', function () {
+                    downloadConvertedImage(imageData);
+                });
+            }
+
+            function compressImage(imageData) {
+                // Show progress
+                const compressBtn = document.getElementById(`compress-btn-${imageData.id}`);
+
+                compressBtn.disabled = true;
+                compressBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+                // Create an image element to load the file
+                const img = new Image();
+                img.onload = function () {
+                    // Create a canvas to compress the image
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+
+                    // Calculate new dimensions based on compression ratio
+                    const ratio = imageData.compressionRatio / 100;
+                    const newWidth = Math.floor(img.width * ratio);
+                    const newHeight = Math.floor(img.height * ratio);
+
+                    // Set canvas dimensions
+                    canvas.width = newWidth;
+                    canvas.height = newHeight;
+
+                    // Draw image on canvas with new dimensions
+                    ctx.drawImage(img, 0, 0, newWidth, newHeight);
+
+                    // Get compressed image as blob
+                    canvas.toBlob(function (blob) {
+                        // Update image data with compressed blob
+                        imageData.compressedSize = blob.size;
+                        imageData.compressed = true;
+                        imageData.compressedBlob = blob;
+
+                        // Update UI
+                        const compressedSizeElement = document.getElementById(`compressed-size-${imageData.id}`);
+                        compressedSizeElement.textContent = formatFileSize(blob.size);
+
+                        // Reset button with success state
+                        compressBtn.innerHTML = '<i class="fas fa-check"></i>';
+                        compressBtn.style.background = 'var(--success)';
+                        compressBtn.style.color = 'white';
+
+                        // Update stats
+                        updateStats();
+                    }, 'image/jpeg', 0.8); // You can adjust the quality here (0.8 = 80% quality)
+                };
+
+                img.src = imageData.url;
+            }
+
+            function convertImage(imageData) {
+                // Show progress
+                const convertBtn = document.getElementById(`convert-btn-${imageData.id}`);
+
+                convertBtn.disabled = true;
+                convertBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+                // Create an image element to load the file
+                const img = new Image();
+                img.onload = function () {
+                    // Create a canvas
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+
+                    // Set canvas dimensions
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+
+                    // Draw image on canvas
+                    ctx.drawImage(img, 0, 0);
+
+                    // Determine MIME type based on target format
+                    let mimeType;
+                    switch (imageData.targetFormat) {
+                        case 'jpg':
+                        case 'jpeg':
+                            mimeType = 'image/jpeg';
+                            break;
+                        case 'png':
+                            mimeType = 'image/png';
+                            break;
+                        case 'webp':
+                            mimeType = 'image/webp';
+                            break;
+                        case 'avif':
+                            mimeType = 'image/avif';
+                            break;
+                        default:
+                            mimeType = 'image/jpeg';
+                    }
+
+                    // Get converted image as blob
+                    canvas.toBlob(function (blob) {
+                        // Update image data with converted blob
+                        imageData.convertedSize = blob.size;
+                        imageData.converted = true;
+                        imageData.convertedBlob = blob;
+
+                        // Update UI
+                        const convertedSizeElement = document.getElementById(`converted-size-${imageData.id}`);
+                        convertedSizeElement.textContent = formatFileSize(blob.size);
+
+                        // Reset button with success state
+                        convertBtn.innerHTML = '<i class="fas fa-check"></i>';
+                        convertBtn.style.background = 'var(--success)';
+                        convertBtn.style.color = 'white';
+
+                        // Update stats
+                        updateStats();
+                    }, mimeType, 0.9); // Quality setting for conversion
+                };
+
+                img.src = imageData.url;
+            }
+
+            function compressAllImages() {
+                uploadedImages.forEach(image => {
+                    if (!image.compressed) {
+                        compressImage(image);
+                    }
+                });
+            }
+
+            function convertAllImages() {
+                uploadedImages.forEach(image => {
+                    if (!image.converted) {
+                        convertImage(image);
+                    }
+                });
+            }
+
+            function downloadCompressedImage(imageData) {
+                if (imageData.compressed && imageData.compressedBlob) {
+                    // Download the compressed image
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(imageData.compressedBlob);
+                    link.download = `compressed_${imageData.name.split('.')[0]}.jpg`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    // If not compressed, download the original
+                    const link = document.createElement('a');
+                    link.href = imageData.url;
+                    link.download = `original_${imageData.name}`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            }
+
+            function downloadConvertedImage(imageData) {
+                if (imageData.converted && imageData.convertedBlob) {
+                    // Download the converted image
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(imageData.convertedBlob);
+                    link.download = `converted_${imageData.name.split('.')[0]}.${imageData.targetFormat}`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    // If not converted, download the original
+                    const link = document.createElement('a');
+                    link.href = imageData.url;
+                    link.download = `original_${imageData.name}`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            }
+
+            function downloadAsZip() {
+                // Check if any images are compressed
+                const compressedImages = uploadedImages.filter(img => img.compressed);
+                if (compressedImages.length === 0) {
+                    alert('Please compress at least one image before downloading as ZIP.');
+                    return;
+                }
+
+                // In a real application, this would create and download a ZIP file
+                // For this demo, we'll simulate the download
+                alert(`In a real application, this would download ${compressedImages.length} compressed images as a ZIP file.`);
+
+                // For demo purposes, download the first compressed image
+                if (compressedImages.length > 0) {
+                    downloadCompressedImage(compressedImages[0]);
+                }
+            }
+
+            function downloadConvertAsZip() {
+                // Check if any images are converted
+                const convertedImages = uploadedImages.filter(img => img.converted);
+                if (convertedImages.length === 0) {
+                    alert('Please convert at least one image before downloading as ZIP.');
+                    return;
+                }
+
+                // In a real application, this would create and download a ZIP file
+                // For this demo, we'll simulate the download
+                alert(`In a real application, this would download ${convertedImages.length} converted images as a ZIP file.`);
+
+                // For demo purposes, download the first converted image
+                if (convertedImages.length > 0) {
+                    downloadConvertedImage(convertedImages[0]);
+                }
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return bytes + ' B';
+                else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+                else return (bytes / 1048576).toFixed(1) + ' MB';
+            }
+
+            function updateStats() {
+                if (uploadedImages.length === 0) {
+                    totalImages.textContent = '0';
+                    totalSize.textContent = '0 MB';
+                    savedSize.textContent = '0 MB';
+                    compressionRate.textContent = '0%';
+                    return;
+                }
+
+                // Calculate stats
+                const totalOriginalSize = uploadedImages.reduce((sum, img) => sum + img.size, 0);
+                const totalCompressedSize = uploadedImages.reduce((sum, img) => sum + (img.compressed ? img.compressedSize : img.size), 0);
+                const totalSaved = totalOriginalSize - totalCompressedSize;
+                const avgCompression = ((totalSaved / totalOriginalSize) * 100).toFixed(1);
+
+                // Update UI
+                totalImages.textContent = uploadedImages.length;
+                totalSize.textContent = formatFileSize(totalOriginalSize);
+                savedSize.textContent = formatFileSize(totalSaved);
+                compressionRate.textContent = avgCompression + '%';
+            }
+
+            function updateUI() {
+                if (uploadedImages.length > 0) {
+                    downloadSection.classList.remove('hidden');
+                    convertDownloadSection.classList.remove('hidden');
+                } else {
+                    downloadSection.classList.add('hidden');
+                    convertDownloadSection.classList.add('hidden');
+                }
+
+                updateStats();
+            }
+
+            function showSuccessMessage() {
+                successMessage.classList.add('show');
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+
+</html>
